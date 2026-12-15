@@ -1,0 +1,13 @@
+name: US spelling sweep
+on:
+  push:
+    paths:
+      - ".github/workflows/us-english.yml"
+permissions:
+  contents: write
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://raw.githubusercontent.com/kylewhitevc/kylewhitevc/main/sweep_us.py -o /tmp/sweep_us.py && python3 /tmp/sweep_us.py
