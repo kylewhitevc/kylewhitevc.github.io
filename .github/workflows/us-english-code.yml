@@ -1,0 +1,31 @@
+name: US English code fix
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/us-english-code.yml]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename identifiers
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for name in ('index.html','assets/js/charts.js'):
+              p=pathlib.Path(name)
+              if p.exists():
+                  t=p.read_text()
+                  n=t.replace('chart-on-colour','chart-on-color').replace('onColour','onColor')
+                  if n!=t: p.write_text(n); print('rewrote',name)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Use American spelling in chart code"
+          git push
