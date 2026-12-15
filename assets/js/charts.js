@@ -371,11 +371,11 @@
   function always(test) {
     return function (ctx) { return !isReference(ctx.dataset) && test(ctx); };
   }
-  function onColour(ctx) {
+  function onColor(ctx) {
     var fill = ctx.chart.getDatasetMeta(ctx.datasetIndex).controller.getStyle(ctx.dataIndex, false).backgroundColor;
     var c = String(fill).match(/[\d.]+/g) || [];
     var light = c.length >= 3 && (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) > 140;
-    return light ? resolve("var(--chart-on-colour)") : resolve("var(--fill-primary-on)");
+    return light ? resolve("var(--chart-on-color)") : resolve("var(--fill-primary-on)");
   }
   function fits(ctx) {
     var el = ctx.chart.getDatasetMeta(ctx.datasetIndex).data[ctx.dataIndex];
@@ -405,9 +405,9 @@
         }
       };
     },
-    inside: function () { return { display: always(fits), anchor: "center", align: "center", color: onColour }; },
+    inside: function () { return { display: always(fits), anchor: "center", align: "center", color: onColor }; },
     points: function () { return { display: dense(everyPoint), anchor: "center", align: "top", offset: 6, siteRoom: true, siteRight: true }; },
-    percent: function () { return { display: dense(everyPoint), formatter: percentOfTotal, color: onColour }; },
+    percent: function () { return { display: dense(everyPoint), formatter: percentOfTotal, color: onColor }; },
     ends: function () { return { display: false, siteEnds: true }; },
     names: function () {
       return {
